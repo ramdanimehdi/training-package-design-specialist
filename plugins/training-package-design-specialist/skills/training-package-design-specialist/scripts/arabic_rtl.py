@@ -21,7 +21,7 @@ def prop(parent, tag, before=()):
 def text(node, ns):
     return ''.join(e.text or '' for e in node.iter(ns+'t'))
 
-def normalize(root):
+def normalize(root, title=None, body=None):
     for ns in (W,A):
         for table in root.iter(ns+'tbl'):
             if not AR.search(text(table,ns)):
@@ -41,11 +41,18 @@ def normalize(root):
                 j = prop(pp,W+'jc',[W+s for s in after.split()])
                 if j.get(W+'val') not in ('center','both','distribute'):
                     j.set(W+'val','start')
+                style=pp.find(W+'pStyle')
+                label=style.get(W+'val','').lower() if style is not None else ''
+                family=title if label.startswith(('heading','title','subtitle')) else body
                 for run in p.iter(W+'r'):
                     s = text(run,W)
                     if not s.strip():
                         continue
                     rp = prop(run,W+'rPr',[e.tag for e in run])
+                    if family and AR.search(s):
+                        fonts=prop(rp,W+'rFonts',[e.tag for e in rp if e.tag!=W+'rStyle'])
+                        fonts.attrib.pop(W+'cstheme',None)
+                        fonts.set(W+'cs',family)
                     if AR.search(s) and not LAT.search(s) and not re.search(r'\d',s):
                         prop(rp,W+'rtl',[W+x for x in 'cs em lang eastAsianLayout specVanish oMath rPrChange'.split()]).set(W+'val','1')
                     elif rp.find(W+'rtl') is not None:
@@ -58,9 +65,12 @@ def normalize(root):
                     pp.set('marR',pp.attrib.pop('marL'))
                 for r in p.iter(A+'r'):
                     if AR.search(text(r,A)):
-                        prop(r,A+'rPr',[A+'t']).set('lang','ar-SA')
+                        rp=prop(r,A+'rPr',[A+'t'])
+                        rp.set('lang','ar-SA')
+                        if title:
+                            prop(rp,A+'cs',[A+x for x in ('sym','hlinkClick','hlinkMouseOver','rtl','extLst')]).set('typeface',title)
 
-def fix(src,dst):
+def fix(src,dst,title=None,body=None):
     src,dst=Path(src),Path(dst)
     if src.suffix.lower() not in ('.docx','.pptx') or dst.suffix!=src.suffix or src.resolve()==dst.resolve():
         raise ValueError('Provide distinct input and output with identical Office extensions')
@@ -69,8 +79,15 @@ def fix(src,dst):
             data=zin.read(entry)
             if re.fullmatch(r'(word/(document|header\d*|footer\d*|footnotes|endnotes|comments)|ppt/(slides|notesSlides|slideLayouts|slideMasters|diagrams)/[^/]+)\.xml',entry.filename):
                 root=ET.fromstring(data,ET.XMLParser(resolve_entities=False,no_network=True))
-                normalize(root)
+                normalize(root,title,body)
                 data=ET.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
             zout.writestr(entry,data)
 if __name__=='__main__':
-    fix(*sys.argv[1:])
+    if sys.argv[1:2]==['--fonts']:
+        from arabic_fonts import available, choose
+        names=available()
+        if not choose(names):
+            sys.exit('Check fonts in host before applying')
+        fix(*sys.argv[2:],title=choose(names),body=choose(names,True))
+    else:
+        fix(*sys.argv[1:])

@@ -1,6 +1,6 @@
 # أخصائي تصميم الحقائب التدريبية
 
-**الإصدار 0.16.0 | فريق من 8 وكلاء متخصصين**
+**الإصدار 0.17.0 | فريق من 8 وكلاء متخصصين**
 
 **[تثبيت ChatGPT من GitHub](#chatgpt-install)** · **[تنزيل إضافة ChatGPT للحساب الشخصي](https://github.com/ramdanimehdi/training-package-design-specialist/raw/main/dist/training-plugin.zip)**
 
@@ -209,3 +209,9 @@ python3 scripts/validate_skills.py
 ## الكتابة العربية
 
 تتضمن الحزمة [أداة ضبط اتجاه العربية](.agents/skills/training-package-design-specialist/scripts/arabic_rtl.py) لملفات Word وPowerPoint. تعمل داخل بيئة تدعم Python وlxml. لا تحتاج إلى تثبيت على جهاز المتدرب. عند غياب التنفيذ البرمجي تطبق تعليمات الاتجاه عبر أداة إنشاء المستندات، بحسب قدراتها. راجع ترتيب أعمدة الجداول في نسخة PDF.
+
+## الخطوط العربية
+
+تستخدم العناوين والشرائح Simplified Arabic والمتن Traditional Arabic عند توفرهما. توفر الحزمة [ملفات خطوط Noto](.agents/skills/training-package-design-specialist/assets/fonts) بالأوزان العادية والعريضة وفق [ترخيص OFL 1.1](.agents/skills/training-package-design-specialist/assets/fonts/OFL.txt). خطوط Microsoft غير مرفقة.
+
+تعمل أداة التثبيت داخل بيئات Linux التي تتيح Python وFontconfig. عند فتح الملفات على جهاز آخر قد تتغير فواصل الأسطر إذا غاب الخط. لتثبيت بدائل Noto اختياريًا على جهازك، فك ضغط training-skill.zip وافتح assets/fonts داخل مجلد المهارة، ثم افتح ملفات TTF واختر تثبيت الخط. نسخة PDF ذات الخطوط المضمّنة مناسبة للمشاركة عند طلبها.

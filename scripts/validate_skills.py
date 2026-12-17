@@ -109,6 +109,13 @@ for line in (ROOT / 'dist/SHA256SUMS.txt').read_text().splitlines():
     sha, name = line.split('  ', 1)
     check(hashlib.sha256((ROOT / 'dist' / name).read_bytes()).hexdigest() == sha, f'Bad checksum {name}')
 
+fontdir = MAIN/'assets/fonts'
+checksums = json.loads((fontdir/'sha256.json').read_text())
+check('SIL OPEN FONT LICENSE' in (fontdir/'OFL.txt').read_text(), 'Missing OFL')
+for font in ('NotoSansArabic','NotoNaskhArabic'):
+    for weight in ('Regular','Bold'):
+        fname = font+'-'+weight+'.ttf'
+        check(hashlib.sha256((fontdir/fname).read_bytes()).hexdigest()==checksums[fname],fname)
 print(f'{len(skills)} canonical skills; 1 standalone Claude skill; {checks} structural checks')
 if errors:
     print('\n'.join(errors))
