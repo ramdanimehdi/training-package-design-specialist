@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / '.agents/skills'
 NAME = 'training-package-design-specialist'
 MAIN = SKILLS / NAME
+VERSION = (ROOT / 'VERSION').read_text(encoding='utf-8').strip()
+ORCHESTRATOR = SKILLS / 'best-dif-orchestrator'
 
 
 def modules():
@@ -35,6 +37,8 @@ def archive(path, entries):
 
 def build():
     (MAIN / 'references/specialist-modules.md').write_text(modules(), encoding='utf-8')
+    # The orchestrator sub-skill must ship the same current design matrix as the main skill.
+    shutil.copyfile(MAIN / 'references/design-matrix.md', ORCHESTRATOR / 'references/design-matrix.md')
     target = ROOT / '.claude/skills' / NAME
     target.mkdir(parents=True, exist_ok=True)
     shutil.copytree(MAIN, target, dirs_exist_ok=True)
@@ -49,7 +53,7 @@ def build():
     # Unified standalone skill and plugin project generated from the canonical source.
     shutil.copyfile(dist / f'{NAME}-claude.zip', dist / 'training-skill.zip')
     author = {'name': 'Mehdi Ramdani'}
-    common = dict(name=NAME, version='0.15.0', author=author,
+    common = dict(name=NAME, version=VERSION, author=author,
                   description='تصميم الحقائب التدريبية بالعربية وفق BEST وKSA وDIF مع ثمانية أدوار متخصصة.')
     plugin = ROOT / 'plugins' / NAME
     skill = plugin / 'skills' / NAME
