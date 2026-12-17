@@ -1,6 +1,6 @@
 # أخصائي تصميم الحقائب التدريبية
 
-**الإصدار 0.15.1 | فريق من 8 وكلاء متخصصين**
+**الإصدار 0.16.0 | فريق من 8 وكلاء متخصصين**
 
 **[تثبيت ChatGPT من GitHub](#chatgpt-install)** · **[تنزيل إضافة ChatGPT للحساب الشخصي](https://github.com/ramdanimehdi/training-package-design-specialist/raw/main/dist/training-plugin.zip)**
 
@@ -205,3 +205,7 @@ python3 scripts/validate_skills.py
 ## الحقوق والترخيص
 
 **© 2026 Mehdi Ramdani (@ramdanimehdi)**. تتضمن الحزمة الأصلية ترخيص MIT صريحاً؛ احتُفظ به مع استكمال الاسم. راجع [LICENSE](LICENSE) و[NOTICE.md](NOTICE.md). لا يشمل الترخيص مصادر المستخدم أو كتب الأطراف الأخرى، ولا يمثل اعتماداً رسمياً للمنهج أو ارتباطاً بمزودي النماذج. لم تُضمّن كتب محمية ضمن التوزيعة.
+
+## الكتابة العربية
+
+تتضمن الحزمة [أداة ضبط اتجاه العربية](.agents/skills/training-package-design-specialist/scripts/arabic_rtl.py) لملفات Word وPowerPoint. تعمل داخل بيئة تدعم Python وlxml. لا تحتاج إلى تثبيت على جهاز المتدرب. عند غياب التنفيذ البرمجي تطبق تعليمات الاتجاه عبر أداة إنشاء المستندات، بحسب قدراتها. راجع ترتيب أعمدة الجداول في نسخة PDF.
