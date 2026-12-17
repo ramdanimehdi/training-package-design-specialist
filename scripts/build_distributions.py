@@ -49,7 +49,7 @@ def build():
     # Unified standalone skill and plugin project generated from the canonical source.
     shutil.copyfile(dist / f'{NAME}-claude.zip', dist / 'training-skill.zip')
     author = {'name': 'Mehdi Ramdani'}
-    common = dict(name=NAME, version='0.14.0', author=author,
+    common = dict(name=NAME, version='0.15.0', author=author,
                   description='تصميم الحقائب التدريبية بالعربية وفق BEST وKSA وDIF مع ثمانية أدوار متخصصة.')
     plugin = ROOT / 'plugins' / NAME
     skill = plugin / 'skills' / NAME
