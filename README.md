@@ -2,6 +2,30 @@
 
 **الإصدار 0.15.1 | فريق من 8 وكلاء متخصصين**
 
+**[تثبيت ChatGPT من GitHub](#chatgpt-install)** · **[تنزيل إضافة ChatGPT للحساب الشخصي](https://github.com/ramdanimehdi/training-package-design-specialist/raw/main/dist/training-plugin.zip)**
+
+<a id="chatgpt-install"></a>
+
+## التثبيت في ChatGPT
+
+**لمسؤول مساحة العمل** يمكن الاستيراد مباشرة من GitHub دون تنزيل ملفات.
+
+1. افتح [لوحة الإدارة](https://admin.openai.com/) واختر مساحة العمل ثم Plugins → Add → Import marketplace.
+2. انسخ عنوان المستودع التالي إلى خانة Source.
+
+```text
+https://github.com/ramdanimehdi/training-package-design-specialist
+```
+
+3. اترك Path فارغًا. اترك حقل الفرع فارغًا لمتابعة الفرع الافتراضي أو اكتب `main`.
+4. اختر Import marketplace وأكمل تفويض GitHub عند الطلب. راجع نتيجة الاستيراد وتأكد من إتاحة الإضافة للأعضاء. تُزامَن التغييرات يوميًا افتراضيًا.
+
+**لعضو مساحة العمل** بعد استيراد المسؤول، ابحث في Plugins عن «أخصائي تصميم الحقائب التدريبية» واختر Install عند ظهوره.
+
+**للحساب الشخصي على الويب** إذا ظهر خيار Add ZIP file في Plugins، [نزّل training-plugin.zip](https://github.com/ramdanimehdi/training-package-design-specialist/raw/main/dist/training-plugin.zip) وارفع الملف كما هو. لا تستخدم Download ZIP للمستودع بأكمله. هذه نسخة مستقلة لا تتزامن مع GitHub. إذا كانت الإضافة مفعّلة لديك فتجاوز هذه الخطوة.
+
+[دليل OpenAI للاستيراد والمزامنة](https://learn.chatgpt.com/docs/enterprise/plugin-management)
+
 [![مخطط عمل الوكلاء الثمانية](docs/mermaid-diagram.webp)](docs/mermaid-diagram.webp)
 
 [فتح المخطط التفصيلي بالحجم الكامل](docs/mermaid-diagram.webp) · [المخطط المختصر](docs/training-workflow.png) · [عرض مخطط العمل ومسؤوليات الوكلاء](.agents/skills/training-package-design-specialist/references/workflow.md)
@@ -20,7 +44,7 @@
 
 ## اختر طريقة واحدة
 
-**للمدرب** نزّل [training-skill.zip](https://github.com/ramdanimehdi/training-package-design-specialist/raw/main/dist/training-skill.zip) واتركه مضغوطًا. لا تحتاج إلى تنزيل نموذج أو تشغيل أكواد. اختر طريقة واحدة لتفادي تكرار التعليمات.
+**للمنصات التي تستورد مهارة منفردة** نزّل [training-skill.zip](https://github.com/ramdanimehdi/training-package-design-specialist/raw/main/dist/training-skill.zip) واتركه مضغوطًا. لا تحتاج إلى تنزيل نموذج أو تشغيل أكواد. اختر طريقة واحدة لتفادي تكرار التعليمات.
 
 | المنصة | طريقة البدء |
 |---|---|
