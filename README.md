@@ -1,6 +1,6 @@
 # أخصائي تصميم الحقائب التدريبية
 
-**الإصدار 0.13.0 | فريق من 8 وكلاء متخصصين**
+**الإصدار 0.14.0 | فريق من 8 وكلاء متخصصين**
 
 [عرض مخطط العمل ومسؤوليات الوكلاء](.agents/skills/training-package-design-specialist/references/workflow.md)
 
@@ -12,19 +12,42 @@
 
 مجموعة من **14 مهارة Agent Skills** لتوجيه تصميم الحقائب التدريبية وفق **BEST-DIF Mastery Model ومربع التمكن**. تبدأ من مراجع المستخدم وفجوة الأداء، ثم تربط الأهداف والممارسة والأنشطة والتقييم بالمخرجات. وظيفتها توجيه التصميم منهجياً، مع منع اختلاق الحقائق والمراجع.
 
-## ابدأ هنا
+## اختر طريقة واحدة
 
-| بيئة العمل | النسخة |
+**للمدرب** نزّل [training-skill.zip](https://github.com/ramdanimehdi/training-package-design-specialist/raw/main/dist/training-skill.zip) واتركه مضغوطًا. لا تحتاج إلى تنزيل نموذج أو تشغيل أكواد. اختر طريقة واحدة لتفادي تكرار التعليمات.
+
+| المنصة | طريقة البدء |
 |---|---|
-| Claude بواجهة تدعم رفع المهارات | [ZIP مستقل للاستيراد](dist/training-package-design-specialist-claude.zip) |
-| Claude Code | `.claude/skills/training-package-design-specialist/` |
-| Codex أو مضيف يقرأ `.agents/skills` | جميع المجلدات الـ14 في `.agents/skills/` |
-| مضيف Agent Skills آخر | المجموعة كاملة في مساره الموثّق، أو المهارة الرئيسية المكتفية ذاتياً |
-| ChatGPT Projects دون مستورد Skills | قراءة يدوية للتعليمات والموارد؛ ليست تثبيتاً تلقائياً |
+| [Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | Plugins → Add → Upload plugin ثم اختر ملف المهارة أعلاه. في الواجهة السابقة استخدم Customize → Skills. |
+| [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) | إذا ظهر Skills → Add → Upload، ارفع المهارة وراجع نتيجة الفحص. إن كانت الإضافة مفعلة بالفعل استخدمها مباشرة. |
+| Claude Code وCodex | [التثبيت من GitHub](#marketplace) |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | يمكن استخدام مجلد المهارة داخل المسار المعتمد في المشروع `.agents/skills/`. |
+| مضيفات Agent Skills | استورد ملف المهارة إذا قبلت ZIP، أو ضع المجلد المستخرج في مسار المهارات الموثق للمنصة. |
+| مضيفات Agent Plugins | [training-plugin.zip](dist/training-plugin.zip) يحتوي على plugin.json في الجذر. استخدمه فقط إذا كان المضيف يقبل هذه البنية. |
 
-[التوزيعة الكاملة](dist/training-package-design-specialist-agent-skills.zip) · [SHA-256](dist/SHA256SUMS.txt) · [الإصدارات](https://github.com/ramdanimehdi/training-package-design-specialist/releases)
+**اختبار سريع** اكتب «حلّل احتياج ورشة إعداد حلقة بودكاست لمبتدئين في 20 دقيقة. توقف عند مصفوفة التصميم». تحقق من تحديد الفجوة وظهور BEST وKSA وDIF قبل اختيار DBA، ومن توقف المساعد قبل كتابة الحقيبة.
 
-**لا تحتاج المهارة إلى API Key أو خدمة خارجية خاصة بها.** تحتاج إلى نموذج متاح لك وبيئة تدعم قراءة المهارات والمواد. المهارات تعليمات وقوالب وليست نموذج ذكاء اصطناعي مستقلاً؛ لا يعني غياب API خاص بها أن النموذج يعمل دون إنترنت أو دون تكلفة للمضيف.
+تعتمد قابلية التثبيت على التطبيق والصلاحيات. قد تختلف إمكانات البحث وإنشاء الملفات والتفويض. اختُبر تثبيت Codex من نسخة محلية معزولة. التحقق من الحزم الأخرى بنيوي فقط. لا يعني توفير الحزم نشرها في متاجر عامة.
+
+<a id="marketplace"></a>
+
+### التثبيت من GitHub
+
+[Claude Code](https://code.claude.com/docs/en/plugin-marketplaces) من داخل الجلسة
+
+```text
+/plugin marketplace add ramdanimehdi/training-package-design-specialist
+/plugin install training-package-design-specialist@ramdani-training
+```
+
+[Codex](https://developers.openai.com/codex/plugins/build) من الطرفية
+
+```bash
+codex plugin marketplace add ramdanimehdi/training-package-design-specialist --ref main
+codex plugin add training-package-design-specialist@ramdani-training
+```
+
+[المصدر الكامل للمطورين](dist/training-package-design-specialist-agent-skills.zip) · [بصمات الملفات](dist/SHA256SUMS.txt)
 
 ## مراجع كل دورة تأتي منك
 
@@ -68,7 +91,7 @@ my-training-project/
 ### واجهة Claude التي تدعم رفع المهارات
 
 1. نزّل [training-package-design-specialist-claude.zip](dist/training-package-design-specialist-claude.zip). لا ترفع أرشيف المستودع الكامل كمهارة واحدة.
-2. افتح `Customize → Skills`، ثم `+ → Create skill → Upload a skill` حسب الواجهة المتاحة. قد يلزم تفعيل Code execution and file creation وسياسة مؤسستك.
+2. افتح `Plugins → Add → Upload plugin` أو في الواجهة السابقة `Customize → Skills`، ثم `+ → Create skill → Upload a skill` حسب الواجهة المتاحة. قد يلزم تفعيل Code execution and file creation وسياسة مؤسستك.
 3. ارفع ZIP وفعّله. يحتوي على مجلد واحد في أعلاه `SKILL.md` والمراجع والوحدات المدمجة والترخيص؛ لا يعتمد على مهارات مجاورة.
 4. أنشئ مشروع الدورة وأضف مراجعها، ثم استخدم أمر البدء أدناه.
 
@@ -147,7 +170,7 @@ python3 scripts/build_distributions.py
 python3 scripts/validate_skills.py
 ```
 
-المصدر الأصلي `.agents/skills/`. يولّد البناء الوحدات المدمجة ونسخة `.claude/skills/` وأرشيفي `dist/` وبصماتهما. يفحص التحقق البيانات الوصفية والأسماء والروابط المحلية وتطابق النسخ واستقلال ZIP وبصماته. لا يحل هذا محل تجربة التشغيل في كل مضيف أو اعتماد مختص لمحتوى الدورة.
+المصدر الأصلي `.agents/skills/`. يولّد البناء الوحدات المدمجة ونسخة `.claude/skills/` وحزمة الإضافة وفهرسي التثبيت وأرشيفات `dist/` وبصماتهما. يفحص التحقق البيانات الوصفية والأسماء والروابط المحلية وتطابق النسخ واستقلال ZIP وبصماته. لا يحل هذا محل تجربة التشغيل في كل مضيف أو اعتماد مختص لمحتوى الدورة.
 
 ## الحقوق والترخيص
 

@@ -1,6 +1,7 @@
 """Validate canonical skills, generated standalone copy and distribution integrity."""
 from pathlib import Path, PurePosixPath
 import hashlib
+import json
 import re
 import sys
 from zipfile import ZipFile
@@ -84,6 +85,19 @@ with ZipFile(ROOT / 'dist' / f'{NAME}-agent-skills.zip') as z:
     for name in z.namelist():
         p = ROOT / PurePosixPath(name).relative_to(NAME)
         check(p.is_file() and z.read(name) == p.read_bytes(), f'Stale source archive: {name}')
+plugin = ROOT / 'plugins' / NAME
+for f in ['.claude-plugin/marketplace.json','.agents/plugins/marketplace.json']:
+    source = json.loads((ROOT/f).read_text())['plugins'][0]['source']
+    check(ROOT/(source if isinstance(source,str) else source['path']) == plugin, f'Wrong path {f}')
+for f in ['plugin.json','.codex-plugin/plugin.json','.claude-plugin/plugin.json']:
+    data = json.loads((plugin/f).read_text())
+    check(data['name']==NAME and data['version']=='0.14.0', f'Invalid identity {f}')
+check((ROOT/'dist/training-skill.zip').read_bytes()==(ROOT/'dist'/f'{NAME}-claude.zip').read_bytes(),'Skill mismatch')
+with ZipFile(ROOT/'dist/training-plugin.zip') as z:
+    check(z.testzip() is None and 'plugin.json' in z.namelist(),'Plugin ZIP')
+    for p in standalone.rglob('*'):
+        if p.is_file():
+            check(z.read(f'skills/{NAME}/'+p.relative_to(standalone).as_posix())==p.read_bytes(),str(p))
 for line in (ROOT / 'dist/SHA256SUMS.txt').read_text().splitlines():
     sha, name = line.split('  ', 1)
     check(hashlib.sha256((ROOT / 'dist' / name).read_bytes()).hexdigest() == sha, f'Bad checksum {name}')

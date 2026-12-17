@@ -1,0 +1,20 @@
+{
+  "name": "ramdani-training",
+  "interface": {
+    "displayName": "Ramdani Training"
+  },
+  "plugins": [
+    {
+      "name": "training-package-design-specialist",
+      "source": {
+        "source": "local",
+        "path": "./plugins/training-package-design-specialist"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education"
+    }
+  ]
+}

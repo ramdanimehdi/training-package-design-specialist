@@ -1,6 +1,7 @@
 """Build local Claude skill and reproducible archives; Python 3 stdlib only."""
 from pathlib import Path
 import hashlib
+import json
 import shutil
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
@@ -45,6 +46,31 @@ def build():
         (f'{NAME}/{p.relative_to(target).as_posix()}', p.read_bytes())
         for p in target.rglob('*') if p.is_file()
     ])
+    # Unified standalone skill and plugin project generated from the canonical source.
+    shutil.copyfile(dist / f'{NAME}-claude.zip', dist / 'training-skill.zip')
+    author = {'name': 'Mehdi Ramdani'}
+    common = dict(name=NAME, version='0.14.0', author=author,
+                  description='تصميم الحقائب التدريبية بالعربية وفق BEST وKSA وDIF مع ثمانية أدوار متخصصة.')
+    plugin = ROOT / 'plugins' / NAME
+    skill = plugin / 'skills' / NAME
+    shutil.copytree(target, skill, dirs_exist_ok=True)
+    def write(path, data):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    ui = {'displayName': 'أخصائي تصميم الحقائب التدريبية', 'shortDescription': common['description']}
+    write(plugin / 'plugin.json', {**common, '$schema':'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
+          'extensions': {'com.openai': {'interface':ui}}})
+    write(plugin / '.claude-plugin/plugin.json', common)
+    write(plugin / '.codex-plugin/plugin.json', dict(common, skills='./skills/', interface=ui))
+    market = 'ramdani-training'
+    src = './plugins/'+NAME
+    write(ROOT / '.claude-plugin/marketplace.json', dict(name=market,owner=author,
+          plugins=[dict(name=NAME,source=src,description=common['description'])]))
+    write(ROOT / '.agents/plugins/marketplace.json', dict(name=market,interface={'displayName':'Ramdani Training'},
+          plugins=[dict(name=NAME,source=dict(source='local',path=src),
+          policy=dict(installation='AVAILABLE',authentication='ON_INSTALL'),category='Education')]))
+    archive(dist / 'training-plugin.zip', [(p.relative_to(plugin).as_posix(),p.read_bytes())
+          for p in plugin.rglob('*') if p.is_file()])
     # Full source distribution includes hidden directories but not recursive dist archives.
     entries = [(f'{NAME}/{p.relative_to(ROOT).as_posix()}', p.read_bytes())
                for p in ROOT.rglob('*') if p.is_file()
@@ -54,7 +80,7 @@ def build():
     sums = ''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n'
                    for p in sorted(dist.glob('*.zip')))
     (dist / 'SHA256SUMS.txt').write_text(sums, encoding='utf-8')
-    print('Built Claude standalone skill, 2 ZIP archives, and SHA256SUMS.txt')
+    print('Built Claude standalone skill, 4 ZIP archives, and SHA256SUMS.txt')
 
 
 if __name__ == '__main__':
