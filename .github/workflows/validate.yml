@@ -1,0 +1,45 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Rebuild generated copies and archives
+        run: python3 scripts/build_distributions.py
+
+      - name: Generated files must be committed
+        run: |
+          if ! git diff --quiet || [ -n "$(git ls-files --others --exclude-standard)" ]; then
+            echo "::error::Generated files are out of date. Run: python3 scripts/build_distributions.py && python3 scripts/validate_skills.py, then commit."
+            git status --short
+            exit 1
+          fi
+
+      - name: Structural validation
+        run: python3 scripts/validate_skills.py
+
+      - name: Skill changes need a new VERSION
+        if: github.event_name == 'pull_request'
+        run: |
+          base="origin/${{ github.base_ref }}"
+          if git diff --name-only "$base"...HEAD | grep -q '^\.agents/skills/'; then
+            if [ "$(git show "$base":VERSION 2>/dev/null)" = "$(cat VERSION)" ]; then
+              echo "::error::Skill content changed but VERSION was not bumped. Installed Claude Code and Codex plugins only pick up a new version."
+              exit 1
+            fi
+          fi

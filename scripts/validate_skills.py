@@ -5,7 +5,8 @@ import json
 import re
 import sys
 from zipfile import ZipFile
-from build_distributions import ROOT, SKILLS, MAIN, NAME, modules
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_distributions import ROOT, SKILLS, MAIN, NAME, VERSION, ORCHESTRATOR, modules
 
 errors = []
 checks = 0
@@ -54,6 +55,12 @@ for required in ['README.md', 'AGENTS.md', 'CLAUDE.md', 'LICENSE', 'NOTICE.md']:
     check((ROOT / required).is_file(), f'Missing {required}')
 check('MIT License' in (ROOT / 'LICENSE').read_text(), 'Original documented MIT license not retained')
 check((MAIN / 'references/specialist-modules.md').read_text() == modules(), 'Embedded modules stale')
+check((ORCHESTRATOR / 'references/design-matrix.md').read_bytes() == (MAIN / 'references/design-matrix.md').read_bytes(),
+      'best-dif-orchestrator design matrix differs from the main skill')
+check(re.fullmatch(r'\d+\.\d+\.\d+', VERSION) is not None, 'VERSION must be MAJOR.MINOR.PATCH')
+for f in ['README.md', '.agents/skills/' + NAME + '/SKILL.md', '.agents/skills/' + NAME + '/references/workflow.md']:
+    found = set(re.findall(r'\b\d+\.\d+\.\d+\b', (ROOT / f).read_text(encoding='utf-8')))
+    check(found <= {VERSION}, f'{f}: version mention {sorted(found)} differs from VERSION {VERSION}')
 standalone = ROOT / '.claude/skills' / NAME
 check(len(list((ROOT / '.claude/skills').glob('*/SKILL.md'))) == 1, 'Expected one unified Claude skill')
 for src in MAIN.rglob('*'):
@@ -91,7 +98,7 @@ for f in ['.claude-plugin/marketplace.json','.agents/plugins/marketplace.json']:
     check(ROOT/(source if isinstance(source,str) else source['path']) == plugin, f'Wrong path {f}')
 for f in ['plugin.json','.codex-plugin/plugin.json','.claude-plugin/plugin.json']:
     data = json.loads((plugin/f).read_text())
-    check(data['name']==NAME and data['version']=='0.15.0', f'Invalid identity {f}')
+    check(data['name']==NAME and data['version']==VERSION, f'Invalid identity {f}')
 check((ROOT/'dist/training-skill.zip').read_bytes()==(ROOT/'dist'/f'{NAME}-claude.zip').read_bytes(),'Skill mismatch')
 with ZipFile(ROOT/'dist/training-plugin.zip') as z:
     check(z.testzip() is None and 'plugin.json' in z.namelist(),'Plugin ZIP')
