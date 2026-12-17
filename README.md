@@ -2,7 +2,9 @@
 
 **الإصدار 0.14.0 | فريق من 8 وكلاء متخصصين**
 
-[عرض مخطط العمل ومسؤوليات الوكلاء](.agents/skills/training-package-design-specialist/references/workflow.md)
+[![مخطط عمل الوكلاء الثمانية](docs/training-workflow.png)](docs/training-workflow.png)
+
+[فتح الصورة بالحجم الكامل](docs/training-workflow.png) · [عرض مخطط العمل ومسؤوليات الوكلاء](.agents/skills/training-package-design-specialist/references/workflow.md)
 
 ابدأ بموضوع التدريب والجمهور والمدة والنتيجة المطلوبة. تتولى الأدوار الثمانية تنسيق المهارات الأربع عشرة حسب إمكانات المنصة، دون تنزيل نماذج أو تثبيت أدوات إضافية. استخدم الدردشة للتحليل وWork أو Cowork عند توفرهما لإنتاج الملفات.
 
