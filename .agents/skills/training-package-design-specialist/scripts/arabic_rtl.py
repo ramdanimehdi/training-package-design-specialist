@@ -83,11 +83,4 @@ def fix(src,dst,title=None,body=None):
                 data=ET.tostring(root,encoding='UTF-8',xml_declaration=True,standalone=True)
             zout.writestr(entry,data)
 if __name__=='__main__':
-    if sys.argv[1:2]==['--fonts']:
-        from arabic_fonts import available, choose
-        names=available()
-        if not choose(names):
-            sys.exit('Check fonts in host before applying')
-        fix(*sys.argv[2:],title=choose(names),body=choose(names,True))
-    else:
-        fix(*sys.argv[1:])
+    fix(*sys.argv[1:])
