@@ -54,7 +54,7 @@ def build():
     shutil.copyfile(dist / f'{NAME}-claude.zip', dist / 'training-skill.zip')
     author = {'name': 'Mehdi Ramdani'}
     common = dict(name=NAME, version=VERSION, author=author,
-                  description='تصميم الحقائب التدريبية بالعربية وفق BEST وKSA وDIF مع ثمانية أدوار متخصصة.')
+                  description='تصميم الحقائب التدريبية بالعربية وفق BEST وKSA وDIF مع تسعة أدوار متخصصة.')
     plugin = ROOT / 'plugins' / NAME
     skill = plugin / 'skills' / NAME
     shutil.copytree(target, skill, dirs_exist_ok=True)

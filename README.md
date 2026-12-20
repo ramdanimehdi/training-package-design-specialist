@@ -1,6 +1,6 @@
 # أخصائي تصميم الحقائب التدريبية
 
-**الإصدار 0.19.0 | فريق من 8 وكلاء متخصصين**
+**الإصدار 0.20.0 | فريق من 9 وكلاء متخصصين**
 
 **[تثبيت ChatGPT من GitHub](#chatgpt-install)** · **[تنزيل إضافة ChatGPT للحساب الشخصي](https://github.com/ramdanimehdi/training-package-design-specialist/raw/main/dist/training-plugin.zip)**
 
@@ -26,11 +26,41 @@ https://github.com/ramdanimehdi/training-package-design-specialist
 
 [دليل OpenAI للاستيراد والمزامنة](https://learn.chatgpt.com/docs/enterprise/plugin-management)
 
-[![مخطط عمل الوكلاء الثمانية](docs/mermaid-diagram.webp)](docs/mermaid-diagram.webp)
+## الوكيل التاسع · هندسة الأساليب التدريبية
 
-[فتح المخطط التفصيلي بالحجم الكامل](docs/mermaid-diagram.webp) · [المخطط المختصر](docs/training-workflow.png) · [عرض مخطط العمل ومسؤوليات الوكلاء](.agents/skills/training-package-design-specialist/references/workflow.md)
+[افتح مكتبة الأساليب الـ76](.agents/skills/training-package-design-specialist/references/methods-76.md) · [تعليمات الاختيار](.agents/skills/training-package-design-specialist/references/workflow.md)
 
-ابدأ بموضوع التدريب والجمهور والمدة والنتيجة المطلوبة. تتولى الأدوار الثمانية تنسيق المهارات الأربع عشرة حسب إمكانات المنصة، دون تنزيل نماذج أو تثبيت أدوات إضافية. استخدم الدردشة للتحليل وWork أو Cowork عند توفرهما لإنتاج الملفات.
+جرّب أن تطلب «قارن البيان العملي والمحاكاة لتعليم تسجيل حوار واضح في استوديو فيه ثلاث محطات و15 مشاركًا، واحسب زمن الممارسة لكل فرد». الاختيار مبني على أداء المتدرب وشروط المهمة. البطاقات نماذج تصميمية قابلة للتكييف، وفيها تمييز للأسماء التي تحتاج توضيحًا.
+
+```mermaid
+flowchart TD
+ A["طلب تصميم حقيبة"] --> B["١ · اختيار بيئة التنفيذ"]
+ B --> C["٨ · فحص الأدوات السحابية المجانية"]
+ C --> D["٢ · إدارة المشروع وتحليل فجوة الأداء"]
+ D --> E["BEST → KSA → DIF → DBA"]
+ E --> X["٩ · هندسة الأساليب وفحص الوقت والموارد"]
+ X --> F["المحاور والأنشطة والخطة الزمنية"]
+ F --> G{"٧ · هل التصميم متسق؟"}
+ G -->|تعديل| D
+ G -->|تحليل فقط| H["تسليم مصفوفة التصميم"]
+ G -->|حقيبة كاملة| I["٣ · البحث وتوثيق المادة العلمية"]
+ I --> J["٤ · مذكرة Word وشرائح PowerPoint والوسائط"]
+ I --> K["٦ · أوراق العمل والأنشطة والاختبارات"]
+ J --> L["٥ · دليل المدرب وربط التوقيت بالشرائح والأنشطة"]
+ K --> L
+ L --> M{"٧ · هل اجتازت الحقيبة مراجعة الجودة؟"}
+ M -->|لا| N["تصحيح الخلل وتحديث المخرجات المرتبطة"]
+ N --> M
+ M -->|نعم| O["تسليم الحقيبة وإضافة PDF عند الطلب"]
+ style X fill:#6741a5,color:#fff
+ style O fill:#00796e,color:#fff
+ style N fill:#a34012,color:#fff
+ style A fill:#10243a,color:#fff
+```
+
+[المخطط التفصيلي السابق لثمانية أدوار](docs/mermaid-diagram.webp) · [النسخة المختصرة السابقة](docs/training-workflow.png)
+
+ابدأ بموضوع التدريب والجمهور والمدة والنتيجة المطلوبة. تتولى الأدوار التسعة تنسيق المهارات الأربع عشرة حسب إمكانات المنصة، دون تنزيل نماذج أو تثبيت أدوات إضافية. استخدم الدردشة للتحليل وWork أو Cowork عند توفرهما لإنتاج الملفات.
 
 **Training Package Design Specialist**
 

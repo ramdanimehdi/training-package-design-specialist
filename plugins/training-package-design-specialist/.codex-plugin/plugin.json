@@ -1,13 +1,13 @@
 {
   "name": "training-package-design-specialist",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "author": {
     "name": "Mehdi Ramdani"
   },
-  "description": "تصميم الحقائب التدريبية بالعربية وفق BEST وKSA وDIF مع ثمانية أدوار متخصصة.",
+  "description": "تصميم الحقائب التدريبية بالعربية وفق BEST وKSA وDIF مع تسعة أدوار متخصصة.",
   "skills": "./skills/",
   "interface": {
     "displayName": "أخصائي تصميم الحقائب التدريبية",
-    "shortDescription": "تصميم الحقائب التدريبية بالعربية وفق BEST وKSA وDIF مع ثمانية أدوار متخصصة."
+    "shortDescription": "تصميم الحقائب التدريبية بالعربية وفق BEST وKSA وDIF مع تسعة أدوار متخصصة."
   }
 }

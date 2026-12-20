@@ -112,6 +112,28 @@ for line in (ROOT / 'dist/SHA256SUMS.txt').read_text().splitlines():
 for archive in (ROOT/'dist').glob('*.zip'):
     with ZipFile(archive) as z:
         check(not any(n.lower().endswith(('.ttf','.otf','.woff','.woff2','arabic_fonts.py')) for n in z.namelist()), f'Unexpected bundled fonts or installer in {archive.name}')
+# Check the actual catalog shipped to every host and the offline feasibility filter.
+import runpy
+book=(MAIN/'references/methods-76.md').read_text(encoding='utf-8')
+ids=[f'M{i:02d}' for i in range(1,77)]
+check(re.findall(r'^### (M\d+) · ',book,re.M)==ids,'Catalog missing or duplicated methods')
+check(re.findall(r'^\| (M\d+) \|',book,re.M)==ids,'Incorrect methods index')
+for code in ids:
+    card=book.split('### '+code+' · ')[-1].split('<a id=')[0]
+    check(all(t in card for t in ['الاسم الأصلي','BEST','KSA','DIF','DBA','المدرب','المتدرب','التحقق','تنبيه','عن بُعد','أصل الفكرة']),f'Incomplete {code}')
+select=runpy.run_path(str(MAIN/'scripts/select_methods.py'))['candidates']
+def trial(k,minutes,people=15,parallel=3):
+    return {c['code']:c for c in select('E',k,minutes,people,parallel,['متوسطة','دقة مطلوبة','متكرر'],'B2',change=2)}
+check(trial('KS',10)['M32']['waves']==1,'Demo capacity')
+check('M27' not in trial('S2',24) and 'M27' in trial('S2',25),'Simulation time')
+check('M57' not in trial('S2',450) and trial('S2',458)['M57']['waves']==5,'Individual time')
+check('M40' in trial('SK',18),'Game')
+check(not any(set(trial(k,9999)) & {'M07','M18','M31','M45','M47','M65','M73'} for k in ['K','SK','KS','S1','S2','A']),'Restricted methods')
+try:
+    select('B','K',10,1,1,[],'D1')
+    check(False,'Missing DIF accepted')
+except ValueError:
+    check(True,'DIF required')
 print(f'{len(skills)} canonical skills; 1 standalone Claude skill; {checks} structural checks')
 if errors:
     print('\n'.join(errors))
