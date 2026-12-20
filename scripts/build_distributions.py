@@ -62,7 +62,7 @@ def build():
     def write(path, data):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    ui = {'displayName': 'أخصائي تصميم الحقائب التدريبية', 'shortDescription': common['description']}
+    ui = {'displayName': 'أخصائي تصميم الحقائب التدريبية', 'shortDescription': common['description'], 'defaultPrompt': ['ابدأ معي تصميم حقيبة تدريبية جديدة، وفعّل الوكلاء التسعة، واطرح عليّ سؤالًا واحدًا في كل مرة.']}
     write(plugin / 'plugin.json', {**common, '$schema':'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
           'extensions': {'com.openai': {'interface':ui}}})
     write(plugin / '.claude-plugin/plugin.json', common)

@@ -1,6 +1,6 @@
 {
   "name": "training-package-design-specialist",
-  "version": "0.20.1",
+  "version": "0.20.2",
   "author": {
     "name": "Mehdi Ramdani"
   },
@@ -10,7 +10,10 @@
     "com.openai": {
       "interface": {
         "displayName": "أخصائي تصميم الحقائب التدريبية",
-        "shortDescription": "تصميم الحقائب التدريبية بالعربية وفق BEST وKSA وDIF مع تسعة أدوار متخصصة."
+        "shortDescription": "تصميم الحقائب التدريبية بالعربية وفق BEST وKSA وDIF مع تسعة أدوار متخصصة.",
+        "defaultPrompt": [
+          "ابدأ معي تصميم حقيبة تدريبية جديدة، وفعّل الوكلاء التسعة، واطرح عليّ سؤالًا واحدًا في كل مرة."
+        ]
       }
     }
   }
