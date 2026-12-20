@@ -134,6 +134,12 @@ try:
     check(False,'Missing DIF accepted')
 except ValueError:
     check(True,'DIF required')
+diagram = (ROOT/'docs/mermaid-diagram.webp').read_bytes()
+check(diagram[8:12]==b'WEBP' and diagram==(MAIN/'assets/mermaid-diagram.webp').read_bytes(), 'Missing or stale nine-role workflow')
+for archive in (ROOT/'dist').glob('*.zip'):
+    with ZipFile(archive) as z:
+        copies=[n for n in z.namelist() if n.endswith('/mermaid-diagram.webp')]
+        check(bool(copies) and all(z.read(n)==diagram for n in copies),f'Stale diagram {archive.name}')
 print(f'{len(skills)} canonical skills; 1 standalone Claude skill; {checks} structural checks')
 if errors:
     print('\n'.join(errors))

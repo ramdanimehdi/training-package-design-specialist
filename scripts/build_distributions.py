@@ -36,6 +36,7 @@ def archive(path, entries):
 
 
 def build():
+    shutil.copyfile(ROOT/'docs/mermaid-diagram.webp', MAIN/'assets/mermaid-diagram.webp')
     (MAIN / 'references/specialist-modules.md').write_text(modules(), encoding='utf-8')
     # The orchestrator sub-skill must ship the same current design matrix as the main skill.
     shutil.copyfile(MAIN / 'references/design-matrix.md', ORCHESTRATOR / 'references/design-matrix.md')
